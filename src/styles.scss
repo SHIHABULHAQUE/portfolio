@@ -335,3 +335,24 @@ h4 {
     transform: none;
   }
 }
+
+/* =========================================
+   10. SKIP LINK (keyboard users jump past the hero)
+   ========================================= */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  translate: 0 -200%;
+  transition: translate 0.2s var(--ease);
+
+  &:focus-visible {
+    translate: 0 0;
+  }
+}

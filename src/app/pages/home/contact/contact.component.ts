@@ -15,6 +15,9 @@ import { SpotlightDirective } from '../../../shared/directives/spotlight.directi
 export class ContactComponent {
   profile = RESUME_DATA.profile;
 
+  /** The number is only used inside the link, never printed on the page (keeps it away from scrapers' plain-text grabs). */
+  whatsapp = `https://wa.me/${RESUME_DATA.profile.phone.replace(/\D/g, '')}?text=Hi%20Shihab`;
+
   formData = {
     name: '',
     email: '',

@@ -200,8 +200,11 @@ export class SceneComponent implements OnDestroy {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
     gl.useProgram(program);
 
+    // Phones, low-memory devices and reduced-motion users get a much lighter cloud
     const small = window.innerWidth < 900;
-    const count = small ? 5000 : 12000;
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+    const light = small || memory <= 4 || prefersReducedMotion();
+    const count = light ? (small ? 3000 : 5000) : 12000;
 
     // One buffer per shape; morphing just re-points the two position attributes
     const buffers = SHAPES.map(shape => {
@@ -247,7 +250,7 @@ export class SceneComponent implements OnDestroy {
 
     let width = 0, height = 0, narrow = false;
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, light ? 1.5 : 1.75);
       width = window.innerWidth;
       height = window.innerHeight;
       narrow = width < 900;

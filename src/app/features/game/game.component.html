@@ -17,7 +17,7 @@
 
         <div class="game-header">
             <h3>{{ activeGame === 'menu' ? 'ARCADE SUITE' : activeGame.toUpperCase() }}</h3>
-            <button class="close-btn" (click)="toggleGame()">&times;</button>
+            <button class="close-btn" (click)="toggleGame()" aria-label="Close arcade">&times;</button>
         </div>
 
         <!-- MENU VIEW -->
@@ -45,11 +45,11 @@
             <!-- Generic Mobile Controls -->
             <div class="mobile-controls">
                 <div class="d-pad">
-                    <button (click)="handleMobileControl('up')">▲</button>
+                    <button (click)="handleMobileControl('up')" aria-label="Up">▲</button>
                     <div class="row">
-                        <button (click)="handleMobileControl('left')">◀</button>
-                        <button (click)="handleMobileControl('down')">▼</button>
-                        <button (click)="handleMobileControl('right')">▶</button>
+                        <button (click)="handleMobileControl('left')" aria-label="Left">◀</button>
+                        <button (click)="handleMobileControl('down')" aria-label="Down">▼</button>
+                        <button (click)="handleMobileControl('right')" aria-label="Right">▶</button>
                     </div>
                 </div>
                 <!-- Action Button for shooter/jump -->

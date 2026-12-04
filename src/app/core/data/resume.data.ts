@@ -4,7 +4,7 @@ export const RESUME_DATA = {
         role: 'Senior Software Engineer & Team Lead',
         phone: '+91 9895113071',
         email: 'shihabvmh51@gmail.com',
-        location: 'Pattambi, Kerala, India 679303',
+        location: 'Pattambi, Kerala, India',
         years: 6,
         summary: 'Senior Software Engineer and Team Lead with 6+ years of experience building scalable front-end and back-end web applications with Angular (v2–21), .NET, TypeScript and SQL. Leads Agile development teams, translates business requirements into technical roadmaps, and delivers enterprise applications in finance, ERP and e-learning domains. Focused on performance optimization, clean code, and mentoring cross-functional teams to ship reliable, user-friendly software.',
         social: {
